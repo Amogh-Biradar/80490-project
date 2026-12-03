@@ -1,0 +1,18 @@
+Generating trajectories with pybullet and training on cpu
+pybullet build time: Nov 27 2026 13:21:14
+mlp seed 11: validation MSE 1.78e-09 at epoch 140 (lr=0.003)
+mlp seed 29: validation MSE 1.82e-09 at epoch 156 (lr=0.003)
+mlp seed 47: validation MSE 1.55e-09 at epoch 155 (lr=0.001)
+mlp seed 71: validation MSE 2.1e-09 at epoch 146 (lr=0.003)
+mlp seed 101: validation MSE 2.9e-09 at epoch 127 (lr=0.003)
+feature seed 11: validation MSE 9.2e-10 at epoch 140 (lr=0.003)
+feature seed 29: validation MSE 5.16e-10 at epoch 156 (lr=0.003)
+feature seed 47: validation MSE 1.06e-09 at epoch 137 (lr=0.003)
+feature seed 71: validation MSE 1.75e-09 at epoch 153 (lr=0.001)
+feature seed 101: validation MSE 7.13e-10 at epoch 160 (lr=0.003)
+structured seed 11: validation MSE 1.41e-11 at epoch 40 (lr=0.003)
+structured seed 29: validation MSE 8.83e-13 at epoch 33 (lr=0.003)
+structured seed 47: validation MSE 3.39e-11 at epoch 75 (lr=0.003)
+structured seed 71: validation MSE 2.19e-10 at epoch 125 (lr=0.003)
+structured seed 101: validation MSE 3.27e-11 at epoch 72 (lr=0.001)
+Completed in 326.1 s. Artifacts at /workspace/causal-world-models

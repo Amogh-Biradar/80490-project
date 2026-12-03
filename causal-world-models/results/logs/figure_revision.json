@@ -1,0 +1,5 @@
+{
+  "reason": "Show the shared worst trajectory once with the next-ranked structured case alongside it. Label the structured timestep multiplier. Show observed seed ranges on the log-scale sweep plots.",
+  "previous_sha256": "1bbb273f925b74aa9d5f73df16e0079d52ab996ff805d24f75ba8fcc1154a25a",
+  "source_sha256": "a44b797bd31caab2c2448e33334aa4c773c2835429f3eff9700c6a1fa3279e34"
+}

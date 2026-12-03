@@ -1,0 +1,5 @@
+Generating trajectories with numerical and training on cpu
+mlp seed 11: validation MSE 0.000517 at epoch 3 (lr=0.003)
+feature seed 11: validation MSE 0.000434 at epoch 3 (lr=0.003)
+structured seed 11: validation MSE 0.000379 at epoch 3 (lr=0.003)
+Completed in 41.3 s. Artifacts at /tmp/causal-final-smoke

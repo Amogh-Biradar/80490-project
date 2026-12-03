@@ -1,0 +1,2 @@
+Core PNG figures reproduced byte for byte from audited data.
+Audit passed: 10 data splits, 720 prediction trajectories, 120 paired predictions, all aggregates and intervals, ten PNG/PDF pairs (PyTorch 2.15.0+cpu).

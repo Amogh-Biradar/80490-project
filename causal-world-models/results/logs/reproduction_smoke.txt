@@ -1,0 +1,10 @@
+Generating trajectories with pybullet and training on cpu
+pybullet build time: Nov 27 2026 13:21:14
+mlp seed 11: validation MSE 0.000517 at epoch 3 (lr=0.003)
+feature seed 11: validation MSE 0.000434 at epoch 3 (lr=0.003)
+structured seed 11: validation MSE 0.000379 at epoch 3 (lr=0.003)
+Completed in 23.3 s. Artifacts at /tmp/causal-wrapper-smoke
+Audit passed: 10 data splits, 720 prediction trajectories, 120 paired predictions, all aggregates and intervals, ten PNG/PDF pairs (PyTorch 2.15.0+cpu).
+pybullet build time: Nov 27 2026 13:21:14
+Planning completed with 200 executed episodes.
+Planning audit passed: 200 executed episodes, selected actions, all planning metrics and intervals, and the PNG/PDF figure pair.

@@ -1,0 +1,18 @@
+test_paired_controls (test_experiment.DatasetTest.test_paired_controls) ... ok
+test_reproducible (test_experiment.DatasetTest.test_reproducible) ... ok
+test_split_support_units_and_sliding (test_experiment.DatasetTest.test_split_support_units_and_sliding) ... ok
+test_checkpoint_and_repeatability (test_experiment.ModelTest.test_checkpoint_and_repeatability) ... ok
+test_scores_and_effect_sign (test_experiment.ModelTest.test_scores_and_effect_sign) ... ok
+test_shapes_parameter_counts_and_normalization (test_experiment.ModelTest.test_shapes_parameter_counts_and_normalization) ... ok
+test_force_units_and_updates (test_experiment.PhysicsTest.test_force_units_and_updates) ... ok
+test_headless_bullet_matches_explicit_equations (test_experiment.PhysicsTest.test_headless_bullet_matches_explicit_equations) ... pybullet build time: Nov 27 2026 13:21:14
+ok
+test_intervention_directions (test_experiment.PhysicsTest.test_intervention_directions) ... ok
+test_invalid_input_and_stopping (test_experiment.PhysicsTest.test_invalid_input_and_stopping) ... ok
+test_smoke_entry_point (test_experiment.PipelineTest.test_smoke_entry_point) ... ok
+test_known_reachable_target (test_planning.PlanningTest.test_known_reachable_target) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 28.217s
+
+OK

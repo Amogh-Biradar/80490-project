@@ -1,0 +1,22 @@
+Collecting pybullet==3.2.7
+  Downloading pybullet-3.2.7.tar.gz (80.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.5/80.5 MB 42.4 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: pybullet
+  Building wheel for pybullet (setup.py): started
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): still running...
+  Building wheel for pybullet (setup.py): finished with status 'done'
+  Created wheel for pybullet: filename=pybullet-3.2.7-cp312-cp312-linux_x86_64.whl size=101994892 sha256=5ce6c0ba9f80af867700772fd2889e84fa7edbd2dd164d0ed824b9499adecc5d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-xnru6k9n/wheels/72/95/1d/b336e5ee612ae9a019bfff4dc0bedd100ee6f0570db205fdf8
+Successfully built pybullet
+Installing collected packages: pybullet
+Successfully installed pybullet-3.2.7
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip

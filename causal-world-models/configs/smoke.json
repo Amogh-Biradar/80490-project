@@ -1,0 +1,10 @@
+{
+  "train_count": 24,
+  "val_count": 8,
+  "test_count": 10,
+  "sweep_count": 4,
+  "seeds": [11],
+  "epochs": 3,
+  "patience": 2,
+  "bootstrap": 30
+}

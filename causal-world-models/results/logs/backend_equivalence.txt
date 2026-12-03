@@ -1,0 +1,11 @@
+anchor: identical float32 states; maximum float64 differences below 1e-12
+combined: identical float32 states; maximum float64 differences below 1e-12
+composition: identical float32 states; maximum float64 differences below 1e-12
+friction: identical float32 states; maximum float64 differences below 1e-12
+id: identical float32 states; maximum float64 differences below 1e-12
+mass: identical float32 states; maximum float64 differences below 1e-12
+sweep_friction: identical float32 states; maximum float64 differences below 1e-12
+sweep_mass: identical float32 states; maximum float64 differences below 1e-12
+train: identical float32 states; maximum float64 differences below 1e-12
+val: identical float32 states; maximum float64 differences below 1e-12
+Maximum float64 differences across all splits: {'velocity': 1.7763568394002505e-15, 'position': 8.881784197001252e-16}

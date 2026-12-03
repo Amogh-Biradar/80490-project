@@ -1,0 +1,151 @@
+{
+  "config": {
+    "dataset_seed": 80490,
+    "seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "gravity": 9.81,
+    "dt": 0.02,
+    "steps": 24,
+    "force_block": 6,
+    "strength": 0.35,
+    "speed_scale": 0.6,
+    "train_count": 600,
+    "val_count": 150,
+    "test_count": 180,
+    "sweep_count": 40,
+    "mass": [
+      0.75,
+      1.5
+    ],
+    "friction": [
+      0.15,
+      0.35
+    ],
+    "mass_ood": [
+      1.7,
+      2.15
+    ],
+    "friction_ood": [
+      0.39,
+      0.48
+    ],
+    "composition_cut": [
+      1.125,
+      0.25
+    ],
+    "force": [
+      6.2,
+      8.2
+    ],
+    "velocity": [
+      1.8,
+      2.4
+    ],
+    "position": [
+      -0.15,
+      0.15
+    ],
+    "epochs": 160,
+    "patience": 24,
+    "min_delta": 1e-07,
+    "batch_size": 256,
+    "learning_rates": [
+      0.001,
+      0.003
+    ],
+    "bootstrap": 1500
+  },
+  "simulator": "pybullet",
+  "device": "cpu",
+  "smoke": false,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "torch": "2.15.0+cpu",
+    "pybullet": "3.2.7"
+  },
+  "source_sha256": {
+    "configs/full.json": "9f3d886bb5eb92f6ef001cf4a67ab95241db77df4c7b612e6223f0fd113e16f8",
+    "configs/smoke.json": "171cb30b9a7d837e3df4da243bec187e722110d088056a518f3415b8600dec32",
+    "scripts/run_experiment.py": "2d687f61828ed3adb0956e4727b1e4e169221ce188463db25961d9656e1f76b3",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/dataset.py": "cbafcf5cbacedf112f8b5557053578a346f54b0b36fc21a06db198de52bf0235",
+    "src/evaluate.py": "276859c5c927debd0f0b53751f9b0ddf3ff59ec3b2b20717d8ba88e49d7109f1",
+    "src/models.py": "fe470d5916ad5051a8b4df2de56848419720a5e591f522420b61d0f162b2143a",
+    "src/planning.py": "e0b9a3551ac3286a97bad02a9b51c41b57ff5696a6fef1cc0027565b0d3f29cf",
+    "src/simulation.py": "895ae9ed38a30c703116ee72f5a27dafda9e3336e438c57587d892495c8c2f44",
+    "src/train.py": "e025ffb4bfa8c001130ce80a1707e5ba623c851253aab9bf1603c85cb4c8e94f",
+    "src/visualize.py": "1bbb273f925b74aa9d5f73df16e0079d52ab996ff805d24f75ba8fcc1154a25a"
+  },
+  "splits": {
+    "train": {
+      "trajectories": 600,
+      "transitions": 14400,
+      "min_velocity_m_s": 1.8011809329639363,
+      "max_velocity_m_s": 6.189733690948899
+    },
+    "val": {
+      "trajectories": 150,
+      "transitions": 3600,
+      "min_velocity_m_s": 1.80091036345818,
+      "max_velocity_m_s": 5.229591224353597
+    },
+    "id": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 1.8092261043085744,
+      "max_velocity_m_s": 5.841274134061829
+    },
+    "anchor": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 1.8068776887665001,
+      "max_velocity_m_s": 5.803818946970974
+    },
+    "composition": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 1.8031074946478731,
+      "max_velocity_m_s": 3.94604363572601
+    },
+    "mass": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 1.3928883489661574,
+      "max_velocity_m_s": 3.482114388323892
+    },
+    "friction": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 1.5760513159927065,
+      "max_velocity_m_s": 4.45167736279416
+    },
+    "combined": {
+      "trajectories": 180,
+      "transitions": 4320,
+      "min_velocity_m_s": 0.6713384169201471,
+      "max_velocity_m_s": 2.3961414407099166
+    },
+    "sweep_mass": {
+      "trajectories": 600,
+      "transitions": 14400,
+      "min_velocity_m_s": 1.8282372701163823,
+      "max_velocity_m_s": 5.848672134027103
+    },
+    "sweep_friction": {
+      "trajectories": 600,
+      "transitions": 14400,
+      "min_velocity_m_s": 1.8099922752605673,
+      "max_velocity_m_s": 5.357667666087966
+    }
+  },
+  "duration_seconds": 326.1332284299999
+}

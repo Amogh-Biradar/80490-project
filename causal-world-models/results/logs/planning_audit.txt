@@ -1,0 +1,2 @@
+Planning PNG reproduced byte for byte from the audited summary.
+Planning audit passed: 14,400 executed episodes, selected actions, all planning metrics and intervals, and the PNG/PDF figure pair.

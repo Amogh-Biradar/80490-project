@@ -1,0 +1,7 @@
+contrasts.csv agrees across both full runs within 2e-12 in SI units
+generalization_gaps.csv agrees across both full runs within 2e-12 in SI units
+intervention_summary.csv agrees across both full runs within 2e-12 in SI units
+paired_effects.csv agrees across both full runs within 2e-12 in SI units
+summary.csv agrees across both full runs within 2e-12 in SI units
+trajectory_scores.csv agrees across both full runs within 2e-12 in SI units
+128 prediction archives match exactly across independent full trainings.

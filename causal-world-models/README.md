@@ -19,9 +19,32 @@ python -m pip install pybullet==3.2.7
 sh scripts/reproduce_all.sh runs/reproduction pybullet
 ```
 
-The archived run used PyBullet DIRECT 3.2.7 on Linux, with CPU training. The shell command runs the core experiment, optional planning extension, and independent audits. If PyBullet cannot be installed on your Mac, skip its install and pass `numerical` as the second argument. The numerical simulator uses the same equations. The independent numerical full run reproduced every saved prediction array exactly in this environment. For the core experiment alone, run `python scripts/run_experiment.py --simulator pybullet --output runs/reproduction`. The script generates trajectories, trains and selects checkpoints using validation, evaluates held-out data, and writes plots. Omit `--output` to write the full artifacts into the project. For the archived protocol, check the simulator flag and dependency versions in [the run manifest](results/logs/run.json). The fully portable default is the NumPy numerical backend. The alternative `--simulator pybullet` requires a working optional PyBullet 3.2.7 install. PyBullet runs in DIRECT mode and integrates explicit forces from the same one-dimensional contact model. Use `--device mps` or `--device cuda` to opt into available acceleration. CPU on Linux is the verified execution path. macOS and accelerator execution have not been exercised here. The manifest records platform and dependency versions since low-order floating-point differences can occur across devices and versions.
+The smoke run checks the pipeline with a small dataset and three training epochs. For a full run, the shell script trains the models, evaluates them, runs the planning extension, and audits the results. The command above uses PyBullet 3.2.7 in DIRECT mode, matching the archived Linux run.
 
-## Models and evaluation
+For the NumPy simulator, skip the PyBullet install and run:
+
+```bash
+sh scripts/reproduce_all.sh runs/reproduction numerical
+```
+
+Both simulators implement the same one-dimensional equations. To run only training, evaluation, and plotting, use `python scripts/run_experiment.py --output runs/reproduction`. Keep `--output` to save new results separately; without it, a full run overwrites the archived artifacts in the project directory.
+
+The archived results come from CPU training on Linux. A later full numerical run also completed on macOS and passed the core audit, with slightly different learned-model scores. The archived Linux backend comparison is in [the comparison log](results/logs/independent_backend_run.txt). Check each run's manifest for its platform and dependency versions. The runner accepts `--device mps` and `--device cuda`, but those execution paths have not been validated here.
+
+## Watch a run
+
+To watch a fresh run locally, save its artifacts separately and open the viewer in a second terminal:
+
+```bash
+mkdir -p runs/live
+python -u scripts/run_experiment.py --output runs/live 2>&1 | tee runs/live/console.log
+# In a second terminal with the same virtual environment activated:
+python scripts/view_experiment.py --output runs/live
+```
+
+Open http://127.0.0.1:8049. The viewer animates the run's saved simulator trajectories while training progresses, then adds model rollout predictions and aggregate evaluation results. Playback is a replay of the generated states; the progress and log refresh during the actual run. Choose the condition, trajectory, playback speed, or timeline position. The animated model predictions use seed 11; the error table includes all five seeds. The viewer binds only to localhost.
+
+## Models and training
 
 | Model | Inputs and mechanism | Parameters |
 | --- | --- | ---: |
@@ -30,13 +53,19 @@ The archived run used PyBullet DIRECT 3.2.7 on Linux, with CPU training. The she
 | Structured | Δv = Δt × [learned gain × F/m − μg × learned contact response(v)] | 674 |
 | Coulomb reference | Δv = Δt × (F/m − μg) | 0 |
 
-Each model uses the same semi-implicit Euler position update. Learned models minimize MSE with Adam. Normalization comes from training only, and validation selects the best epoch and learning rate from identical budgets. There are 14,400 training transitions and five training seeds per architecture.
+All three networks are trained from scratch in PyTorch. The MLP and Feature MLP have two hidden layers of 23 units; the structured model has two hidden layers of 24 units. All use SiLU activations. Each training example pairs [velocity, force, mass, friction] with the observed change in velocity over 0.02 seconds. The 600 training trajectories provide 14,400 such examples.
+
+The structured network receives only velocity. Its output is transformed with softplus to give a positive contact multiplier. The rest of the calculation is fixed: multiply that factor by μg, subtract it from a learned positive gain times F/m, and multiply by Δt. Training adjusts the network weights and drive gain together using the final Δv error; it gets no separate friction labels. The model is supplied with a causal structure rather than discovering one.
+
+Training uses Adam with batches of 256 and up to 160 epochs. Each architecture is trained with five random seeds and two learning rates (0.001 and 0.003). Validation error selects the epoch and learning rate for each seed, leaving 15 saved checkpoints from 30 candidates. Input and target normalization use only the training data. All models use the same velocity and position update equations during rollouts.
+
+The Coulomb reference needs no training. It assumes opposing acceleration is μg, while the simulator adds a synthetic speed-dependent multiplier. This deliberately leaves an effect for the learned models to estimate. The structured model's assumptions match the simulator's design, so its advantage does not establish that the same structure would work on a real surface. Using the full simulator equation as a predictor would reproduce the simulated motion up to numerical precision.
 
 One-step velocity MAE and RMSE use true current states; rollout position RMSE starts once from the true state and runs 24 predicted updates. Intervention errors compare the predicted and actual changes in final position or velocity across a matched pair. The [methodology](docs/methodology.md) specifies equations, units, splits and uncertainty. See [results](docs/results_summary.md) for numerical findings, [causal framework](docs/causal_framework.md) for the interpretation and verified literature, and [limitations](docs/limitations.md) for the boundaries of the evidence.
 
 ## Results
 
-Under the combined mass–friction shift, mean rollout position RMSE was **0.450 mm** for the structured model, **15.551 mm** for the MLP, **14.252 mm** for the Feature MLP, and **64.370 mm** for the Coulomb reference. The structured-minus-MLP difference was −15.10 mm with a 95% crossed bootstrap interval of [−24.98, −7.32] mm. In the optional planning task on that shift, the structured model reached the 1 cm target in all evaluated runs, compared with 26.1% for the MLP. Results for all five conditions and the failure analysis are in the [results summary](docs/results_summary.md).
+In the archived Linux run, under the combined mass–friction shift, mean rollout position RMSE was **0.450 mm** for the structured model, **15.551 mm** for the MLP, **14.252 mm** for the Feature MLP, and **64.370 mm** for the Coulomb reference. The structured-minus-MLP difference was −15.10 mm with a 95% crossed bootstrap interval of [−24.98, −7.32] mm. In the optional planning task on that shift, the structured model reached the 1 cm target in all evaluated runs, compared with 26.1% for the MLP. Results for all five conditions and the failure analysis are in the [results summary](docs/results_summary.md).
 
 ## Verification
 
